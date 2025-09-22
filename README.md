@@ -9,19 +9,14 @@ Requirements :
 To run this project you need:
 
 Python 3 ,
-
 Jupyter Notebook (or any IDE that supports Python)
 
 Libraries:
 
 pandas ,
-
 numpy,
-
 matplotlib,
-
 seaborn ,
-
 scikit-learn
 
 You can install the required libraries using pip. Example:
@@ -61,6 +56,7 @@ How to visualize data using graphs
 Evaluating model accuracy and testing predictions
 
 Future Scope : 
+
 Improve the accuracy by using advanced models
 
 Add a simple web app using Flask or Streamlit
