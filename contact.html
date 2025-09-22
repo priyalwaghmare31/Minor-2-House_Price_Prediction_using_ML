@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us - HousePriceAI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&amp;display=swap" rel="stylesheet"/>
+  <style>
+    @keyframes floatUpDown {
+      0%, 100% {
+        transform: translateY(0) translateZ(0);
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-20px) translateZ(20px);
+        opacity: 0.8;
+      }
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      perspective: 1500px;
+      position: relative;
+      color: white;
+      margin: 0;
+    }
+    /* 3D animated floating shapes background */
+    .floating-shape {
+      position: absolute;
+      border-radius: 1rem;
+      opacity: 0.15;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.2));
+      animation-timing-function: ease-in-out;
+      animation-iteration-count: infinite;
+      animation-direction: alternate;
+      will-change: transform, opacity;
+      pointer-events: none;
+      user-select: none;
+      mix-blend-mode: screen;
+      z-index: 0;
+    }
+    .shape1 {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      top: 10%;
+      left: 5%;
+      animation-name: floatUpDown;
+      animation-duration: 6s;
+      animation-delay: 0s;
+      filter: drop-shadow(0 0 15px #fbc2eb);
+      transform-style: preserve-3d;
+      border-radius: 50% 30% 50% 30% / 30% 50% 30% 50%;
+    }
+    .shape2 {
+      width: 180px;
+      height: 180px;
+      background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+      top: 40%;
+      right: 10%;
+      animation-name: floatUpDown;
+      animation-duration: 8s;
+      animation-delay: 2s;
+      filter: drop-shadow(0 0 20px #fda085);
+      transform-style: preserve-3d;
+      border-radius: 40% 60% 30% 70% / 60% 40% 70% 30%;
+    }
+    .shape3 {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+      bottom: 15%;
+      left: 20%;
+      animation-name: floatUpDown;
+      animation-duration: 7s;
+      animation-delay: 1.5s;
+      filter: drop-shadow(0 0 12px #66a6ff);
+      transform-style: preserve-3d;
+      border-radius: 50% 50% 30% 70% / 70% 30% 50% 50%;
+    }
+    .shape4 {
+      width: 140px;
+      height: 140px;
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      bottom: 30%;
+      right: 25%;
+      animation-name: floatUpDown;
+      animation-duration: 9s;
+      animation-delay: 3s;
+      filter: drop-shadow(0 0 18px #f5576c);
+      transform-style: preserve-3d;
+      border-radius: 60% 40% 70% 30% / 30% 70% 40% 60%;
+    }
+    .shape5 {
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      top: 25%;
+      right: 40%;
+      animation-name: floatUpDown;
+      animation-duration: 5.5s;
+      animation-delay: 1s;
+      filter: drop-shadow(0 0 10px #ff9a9e);
+      transform-style: preserve-3d;
+      border-radius: 50% 40% 60% 50% / 60% 50% 40% 50%;
+    }
+    .shape6 {
+      width: 130px;
+      height: 130px;
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+      top: 60%;
+      left: 35%;
+      animation-name: floatUpDown;
+      animation-duration: 7.5s;
+      animation-delay: 2.5s;
+      filter: drop-shadow(0 0 15px #a1c4fd);
+      transform-style: preserve-3d;
+      border-radius: 40% 60% 50% 50% / 50% 50% 60% 40%;
+    }
+    nav {
+      background: rgba(255 255 255 / 0.2);
+      backdrop-filter: blur(12px);
+      position: fixed;
+      width: 100%;
+      z-index: 30;
+      padding-top: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    nav .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav .logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      color: white;
+      font-weight: 700;
+      font-size: 1.75rem;
+      user-select: none;
+    }
+    nav .logo img {
+      height: 60px;
+      width: 60px;
+      border-radius: 0.5rem;
+      object-fit: cover;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+      margin: 0;
+      padding: 0;
+      color: white;
+      font-weight: 600;
+      align-items: center;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.375rem;
+    }
+    nav ul li a:hover,
+    nav ul li a[aria-current="page"] {
+      color: #d8b4fe;
+      background-color: rgba(255 255 255 / 0.15);
+    }
+    nav .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.75rem;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        flex-direction: column;
+        background: rgba(255 255 255 / 0.2);
+        backdrop-filter: blur(12px);
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 200px;
+        border-radius: 0 0 0.5rem 0.5rem;
+        padding: 1rem;
+      }
+      nav ul.show {
+        display: flex;
+      }
+      nav .menu-toggle {
+        display: block;
+      }
+    }
+    .content-section {
+      max-width: 900px;
+      margin: 3rem auto;
+      background: rgba(255 255 255 / 0.1);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+      color: #e0d7f5;
+    }
+    .content-section h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    .content-section p {
+      font-size: 1.125rem;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+    form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: #d8b4fe;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      border: none;
+      font-size: 1rem;
+      color: #333;
+      background-color: white;
+      box-sizing: border-box;
+      resize: vertical;
+      min-height: 3rem;
+    }
+    button {
+      background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+      color: white;
+      font-weight: 600;
+      padding: 1rem;
+      border: none;
+      border-radius: 0.75rem;
+      width: 100%;
+      font-size: 1.25rem;
+      cursor: pointer;
+      box-shadow: 0 8px 15px rgba(118, 75, 162, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    button:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 20px 30px rgba(118, 75, 162, 0.8);
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating 3D shapes background -->
+  <div aria-hidden="true" class="floating-shape shape1"></div>
+  <div aria-hidden="true" class="floating-shape shape2"></div>
+  <div aria-hidden="true" class="floating-shape shape3"></div>
+  <div aria-hidden="true" class="floating-shape shape4"></div>
+  <div aria-hidden="true" class="floating-shape shape5"></div>
+  <div aria-hidden="true" class="floating-shape shape6"></div>
+
+  <!-- Navbar -->
+  <nav class="bg-white/20 backdrop-blur-md fixed w-full z-30 shadow-md" id="main-nav" style="padding-top:1rem;">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-3">
+        <img alt="HousePriceAI Logo" class="h-12 w-12 rounded-md object-cover" src="https://storage.googleapis.com/a1aa/image/66df19d4-d950-4f12-cdb5-8b81a4dba06a.jpg" />
+        <h1 class="text-2xl font-semibold text-white tracking-wide select-none">HousePriceAI</h1>
+      </div>
+      <ul class="hidden md:flex space-x-8 text-white font-semibold">
+        <li><a href="index.html" class="hover:text-purple-300 transition">Home</a></li>
+        <li><a href="predict.html" class="hover:text-purple-300 transition">Predict</a></li>
+        <li><a href="about.html" class="hover:text-purple-300 transition">About Us</a></li>
+        <li><a href="contact.html" class="hover:text-purple-300 transition" aria-current="page">Contact</a></li>
+      </ul>
+      <button aria-label="Toggle menu" class="md:hidden text-white focus:outline-none focus:ring-2 focus:ring-purple-400" id="mobile-menu-button">
+        <i class="fas fa-bars fa-lg"></i>
+      </button>
+    </div>
+    <div class="hidden md:hidden bg-white/20 backdrop-blur-md" id="mobile-menu">
+      <ul class="flex flex-col space-y-2 p-4 text-white font-semibold">
+        <li><a href="index.html" class="block px-3 py-2 rounded hover:bg-purple-600 transition">Home</a></li>
+        <li><a href="predict.html" class="block px-3 py-2 rounded hover:bg-purple-600 transition">Predict</a></li>
+        <li><a href="about.html" class="block px-3 py-2 rounded hover:bg-purple-600 transition" aria-current="page">About Us</a></li>
+        <li><a href="contact.html" class="block px-3 py-2 rounded hover:bg-purple-600 transition">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="max-w-4xl mx-auto px-6 pt-36 pb-20 relative z-10">
+    <section class="content-section">
+      <h2>Contact Us</h2>
+      <p>We would love to hear from you! Whether you have questions, feedback, or partnership inquiries, please reach out to us using the form below or through our contact details.</p>
+      <div class="card-container">
+        <div class="card">
+          <i class="fas fa-envelope fa-3x mb-4"></i>
+          <h4>Email</h4>
+          <p>support@housepriceai.com</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-phone fa-3x mb-4"></i>
+          <h4>Phone</h4>
+          <p>+1 (555) 123-4567</p>
+        </div>
+        <div class="card">
+          <i class="fas fa-map-marker-alt fa-3x mb-4"></i>
+          <h4>Address</h4>
+          <p>123 AI Street, Tech City, Innovation State, 12345</p>
+        </div>
+      </div>
+      <form novalidate>
+        <div>
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required />
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div>
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" required></textarea>
+        </div>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('#mobile-menu-button');
+    const mobileMenu = document.querySelector('#mobile-menu');
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>
